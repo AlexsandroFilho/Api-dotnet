@@ -36,6 +36,17 @@ namespace api.Controllers
             return Ok(contato);
         }
 
+        [HttpGet("ObterPorNome")]
+        public IActionResult ObeterPorNomme(string nome)
+        {
+            var contatos = _context.Contatos.Where(x => x.Nome.Contains(nome));
+
+            if (contatos == null)
+                return NotFound();
+
+            return Ok(contatos);
+        }
+
         [HttpPut("{id}")]
         public IActionResult AtualizarContato(int id, Contato contato)
         {
@@ -66,5 +77,7 @@ namespace api.Controllers
             _context.SaveChanges();
             return NoContent();
         }
+
+        
     }
 }
